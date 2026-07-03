@@ -40,3 +40,8 @@ exp/
 *.log
 *.ckpt
 *.pth
+
+# hlm
+.venv
+resources
+landmark-recognition
