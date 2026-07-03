@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+*.egg
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+
+# Images & figures 
+*.png
+*.jpg
+*.jpeg
+*.JPEG
+!docs/**/*.png
+!docs/**/*.jpg
+data/
+exp/
+
+# Logs / checkpoints 
+*.log
+*.ckpt
+*.pth
