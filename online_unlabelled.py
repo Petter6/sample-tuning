@@ -184,6 +184,7 @@ if __name__ == "__main__":
         ds = ImagenetC(
             "./data/imagenet-c", dis_name, severity, transform=base_transform
         )
+        # batch size = 1, because we are in an online setting
         ds = Subset(ds, np.random.choice(len(ds), 1, replace=False))
         train_ds, val_ds, test_ds = ds, ds, ds
 

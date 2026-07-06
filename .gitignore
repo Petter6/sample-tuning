@@ -35,6 +35,7 @@ Thumbs.db
 !docs/**/*.jpg
 data/
 exp/
+ckpts/
 
 # Logs / checkpoints 
 *.log

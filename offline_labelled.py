@@ -11,7 +11,7 @@ from utils.viz import viz_adaptation
 from classifiers import CLIPClassifier
 from torchvision.models import resnet50, ResNet50_Weights, vit_b_16, ViT_B_16_Weights
 import csv
-
+import os
 
 def log_result(file, model_name, dis_name, version, acc):
     with open(file, "a+", newline="") as f:
@@ -91,6 +91,9 @@ def train(
 if __name__ == "__main__":
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
+    if not os.path.exists('./ckpts'):
+        os.mkdir('./ckpts')
+
     # the downstream model expects a normalised vector
     # if we leave this out the adapter would have to learn the normalisation first
     transform = T.Compose(
@@ -105,6 +108,7 @@ if __name__ == "__main__":
     prompts = load_prompts("imagenet")
 
     # we use small models, as they have a stronger inductive prior
+    # see the clip_benching folder to see how we got to these models 
     fm1 = CLIPClassifier(prompts, arch="ViT-B-32", ds="laion400m_e32", device=device)
     fm2 = CLIPClassifier(prompts, arch="ViT-B-32", ds="metaclip_fullcc", device=device)
 

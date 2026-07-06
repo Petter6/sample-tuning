@@ -9,7 +9,7 @@ import csv
 from utils.energy import uncond_clip_energy, log_loss
 from utils.datasets import load_prompts
 from classifiers import OpenClipNotDiff
-from clip_diff.clip_benching.degradations import (
+from clip_benching.degradations import (
     contrast_up,
     contrast_down,
     gaussian_blur,
